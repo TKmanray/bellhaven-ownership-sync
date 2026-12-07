@@ -64,6 +64,10 @@ Only "live" accounts are candidates: not parent accounts, not Inactive, and not 
 | New account | 4 | POST under Bellhaven | Batavia, Carlisle PA, Amberly Manor (Hudson OH), Bellhaven at Union Square |
 | Not on website | 2 | status Needs Review + note | Bellhaven Care Center of Alliance, Bellhaven of Coldwater |
 
+**Final state:** 28 of the 29 proposals were approved and applied; none failed or went stale. I rejected one, the Ashland rename
+("Health Care Center" -> "Healthcare Centre"): it is the same facility and only the spelling differs, so I left the CRM name alone.
+A later run finds 34 matches and 0 new proposals, and does not re-propose Ashland.
+
 ### The CHOW SOP
 Before moving any account to another parent, the matcher checks `lifetime_revenue > 0 AND outstanding_ar > 0`.
 - **Both true** (Tiffin $84k / $12.4k, Marietta $51k / $3.8k): the old account is left exactly as it is. A new account is created
