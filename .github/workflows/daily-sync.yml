@@ -1,0 +1,34 @@
+# Daily Bellhaven ownership sync. Generates proposals only; nothing is written to the CRM
+# until a reviewer approves it in the review app.
+name: bellhaven-daily-sync
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 11:00 UTC = 6-7am US Eastern, before reps start their day
+  workflow_dispatch: {}
+concurrency: bellhaven-sync   # never two runs at once
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      # Decision history lives in state.db. Here it is kept on a dedicated branch so every run
+      # sees what was already approved/rejected; in production this would be a shared Postgres.
+      - name: Restore state
+        run: git fetch origin sync-state && git show origin/sync-state:state.db > state.db || echo "first run"
+      - name: Run pipeline
+        env:
+          BH_API_TOKEN: ${{ secrets.BH_API_TOKEN }}
+        run: python pipeline.py
+      - name: Persist state
+        run: |
+          git config user.name "bellhaven-sync-bot"; git config user.email "bot@users.noreply.github.com"
+          cp state.db /tmp/state.db
+          git checkout --orphan sync-state-tmp && git rm -rfq . && cp /tmp/state.db state.db
+          git add -f state.db && git commit -qm "state after run $GITHUB_RUN_ID"
+          git push -f origin HEAD:sync-state

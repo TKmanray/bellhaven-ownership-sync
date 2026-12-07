@@ -1,0 +1,5 @@
+state.db
+snapshots/
+__pycache__/
+.env
+.pytest_cache/
