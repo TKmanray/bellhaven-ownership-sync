@@ -3,6 +3,8 @@
 Keeps the CRM's picture of which facilities Bellhaven Senior Living owns in step with Bellhaven's website.
 It runs daily, **proposes** changes with evidence, and writes to the CRM **only when a reviewer approves**.
 
+**Time spent:** 2-3 hours, built with Claude Code as a coding assistant.
+
 ```
 scraper.py   website  -> 35 locations (name, street, city, state, zip, care offerings, phone)
 crm.py       CRM API  -> all accounts
