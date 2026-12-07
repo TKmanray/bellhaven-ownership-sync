@@ -103,23 +103,6 @@ Before moving any account to another parent, the matcher checks `lifetime_revenu
 - If a scrape returns fewer than 10 locations, the run aborts. A broken scrape can't then flag the whole portfolio as "not on website".
 - Verified: a second run queues 0 new proposals.
 
-## How I used AI tools
-I built this with Claude Code (Anthropic's coding agent), and it wrote most of the code. My part was directing it, checking its work, and
-making the review decisions.
-
-- **Exploring.** I had it probe the site and the API first. That is how the two scraper traps surfaced (the 35th community linked only
-  from the homepage, and `?page=4` silently repeating page 3) before any matching code existed.
-- **Building.** It wrote the scraper, matcher, store, review app and applier. I had it keep the matcher a pure function with unit tests,
-  so the rules can be changed and re-checked without touching the live CRM.
-- **Verifying, not trusting.** Before approving in bulk I tested one of each risky write against the live CRM and checked the result in
-  the CRM browser: a field fix (Portsmouth ZIP), a new account (Batavia), and a CHOW (Tiffin). After the last approval I had it
-  independently compare all 35 locations against the CRM through the API, separately from the pipeline's own logic.
-- **Understanding.** I had it walk me through each module and the SOP reasoning until I could explain every proposal myself. Every
-  approve and reject was my own click in the review app; the AI never approved anything.
-
-Where it needed correcting: it first used Flask decorators my installed version doesn't support, and an early draft of the explainer
-overstated two numbers, which I caught by checking them against the real run.
-
 ## What I'd do next
 Use Postgres instead of SQLite so the job and the app share state. Add reviewer identity on decisions. Add an "edit before approve" option,
 for example to choose a different duplicate survivor. Send a Slack digest of new proposals. Use a geocoder for address matching, in place of suffix tables.
